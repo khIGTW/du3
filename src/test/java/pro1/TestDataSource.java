@@ -9,7 +9,6 @@ public class TestDataSource implements DataSource {
                 String.format("testData/getRozvrhByKatedra_%s_%s.json",rok,katedra));
 
     }
-
     @Override
     public String getPredmetyByUcitel(String rok, int ucitIdno, String katedra) {
         return ResourcesUtils.readResourceFile(
@@ -27,4 +26,15 @@ public class TestDataSource implements DataSource {
     public String getTerminyZkousek(String semestr, String zkratka, String katedra) {
         return "";
     }
+
+    public String getTerminyZkousek2(String katedra) {
+        return ResourcesUtils.readResourceFile(
+                String.format("testData/getTerminyZkousek_%s.json",katedra));
+    }
+
+    public String getKvalifikacniPrace(String rokObhajoby, String katedra) {
+        return ResourcesUtils.readResourceFile(
+                String.format("testData/getKvalifikacniPrace_%s_%s.json",rokObhajoby,katedra));
+    }
+
 }
